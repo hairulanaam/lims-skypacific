@@ -61,21 +61,39 @@ li {
 #sidebar.hide:hover {
 	max-width: 260px;
 }
+
+#sidebar.hide:hover .text-brand {
+	display: inline;
+}
+
+#sidebar.hide .text-brand {
+	display: none;
+}
+
+
 #sidebar::-webkit-scrollbar {
 	display: none;
 }
+
 #sidebar .brand {
     padding: 10px 0px 5px 5px;
-    margin-bottom: -10px;
+    margin-bottom: -20px;
+	position: sticky;
+	align-items: center; 
     justify-content: center;
     display: flex;
-	background: var(--light);
 	transition: all .3s ease;
 }
 
-#sidebar .brand img {
+#sidebar .brand .image-brand{
     height: auto;
-    width: 220px;
+    width: 60px;
+}
+
+#sidebar .brand .text-brand{
+    height: 35px;
+    width: auto;
+	margin-left: 3px;
 }
 
 #sidebar .icon {

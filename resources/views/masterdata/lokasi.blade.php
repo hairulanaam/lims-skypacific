@@ -1,0 +1,211 @@
+@extends('app-template.sidemenu')
+
+@section('title', 'Lokasi')
+
+@section('page-title', 'Lokasi')
+@section('breadcrumb-menu', 'Master Data')
+@section('breadcrumb-submenu', 'Lokasi')
+
+@section('content')
+<div class="flex flex-col p-5 bg-white rounded-xl shadow-sm">
+  <div class="flex flex-col sm:flex-row sm:justify-between mb-4">
+    <button type="button" class="self-start w-auto px-4 h-10 mb-2 sm:mb-0 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-slide-down-animation-modal" data-hs-overlay="#hs-slide-down-animation-modal">
+      Add
+    </button>
+    
+    <div id="hs-slide-down-animation-modal" class="hs-overlay hidden size-full fixed top-0 start-0 z-[300] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="hs-slide-down-animation-modal-label">
+      <div class="hs-overlay-animation-target hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-md sm:w-full m-3 sm:mx-auto">
+        <div class="flex flex-col bg-white border shadow-sm rounded-xl pointer-events-auto">
+          <div class="flex justify-between items-center py-1.5 px-4 border-b">
+            <h3 id="hs-slide-down-animation-modal-label" class="font-bold text-gray-800">
+              Add Lokasi
+            </h3>
+            <button type="button" class="size-8 inline-flex justify-center items-center gap-x-2 rounded-full border border-transparent bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200 disabled:opacity-50 disabled:pointer-events-none" aria-label="Close" data-hs-overlay="#hs-slide-down-animation-modal">
+              <span class="sr-only">Close</span>
+              <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-4 overflow-y-auto text-start">
+            <div class="mb-2">
+              <label class="block text-sm font-medium mb-2">Nama Lokasi</label>
+              <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
+            </div>
+          </div>
+          <div class="flex justify-end items-center gap-x-2 py-1.5 px-4 border-t">
+            <button id="addButton" type="button" class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-green-600 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none">
+              Add
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full sm:w-auto">
+      <div class="relative max-w-xs">
+        <label class="sr-only">Search</label>
+        <input type="text" name="search" id="search" class="py-3 px-20 ps-9 block w-full border-gray-200 shadow-sm rounded-lg text-sm focus:z-10 focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="Search for items">
+        <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none ps-3">
+          <svg class="size-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="-m-1.5 overflow-x-auto">
+    <div class="p-1.5 min-w-full inline-block align-middle">
+      <div class="overflow-hidden">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead>
+            <tr>
+              <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">No</th>
+              <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Lokasi</th>
+              <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr class="hover:bg-gray-100">
+              <td class="px-6 py-2 whitespace-nowrap text-sm text-start font-medium text-gray-800">1</td>
+              <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">Surabaya</td>           
+              <td class="px-6 py-4 whitespace-nowrap text-sm justify-center flex gap-x-1">
+                {{-- <button type="button" class="py-1.5 px-1.5 items-center rounded-lg justify-center bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-scroll-inside-body-modal-2" data-hs-overlay="#hs-scroll-inside-body-modal-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17v2h2l9-9-2-2-9 9zm12-8l2 2 4-4-2-2-4 4z" />
+                    </svg>
+                </button>     --}}
+                
+                <button type="button" class="py-1.5 px-1.5 items-center rounded-lg justify-center bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-scroll-inside-body-modal" data-hs-overlay="#hs-scroll-inside-body-modal">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17v2h2l9-9-2-2-9 9zm12-8l2 2 4-4-2-2-4 4z" />
+                  </svg>
+                </button>
+                
+                <div id="hs-scroll-inside-body-modal" class="hs-overlay hidden size-full fixed top-0 start-0 z-[300] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="hs-scroll-inside-body-modal-label">
+                  <div class="hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-md sm:w-full m-3 h-[calc(100%-3.5rem)] sm:mx-auto">
+                    <div class="max-h-full overflow-hidden flex flex-col bg-white border shadow-sm rounded-xl pointer-events-auto">
+                      <div class="flex justify-between items-center py-1.5 px-4 border-b">
+                        <h3 id="hs-scroll-inside-body-modal-label" class="font-bold text-gray-800">
+                          Edit Lokasi
+                        </h3>
+                        <button type="button" class="size-8 inline-flex justify-center items-center gap-x-2 rounded-full border border-transparent bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200 disabled:opacity-50 disabled:pointer-events-none" aria-label="Close" data-hs-overlay="#hs-scroll-inside-body-modal">
+                          <span class="sr-only">Close</span>
+                          <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6 6 18"></path>
+                            <path d="m6 6 12 12"></path>
+                          </svg>
+                        </button>
+                      </div>
+                      <div class="p-4 overflow-y-auto text-start">
+                        <div class="mb-2">
+                          <label class="block text-sm font-medium mb-2">Nama Lokasi</label>
+                          <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="Surabaya">
+                        </div>
+                      </div>
+                      <div class="flex justify-end items-center gap-x-2 py-1.5 px-4 border-t">
+                        <button id="simpanButton" type="button" class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none">
+                          Simpan
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button id="deleteButton" class="w-7 h-7 bg-red-500 text-white rounded-lg flex items-center justify-center hover:bg-red-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.136 21H7.864a2 2 0 01-1.997-1.858L5 7m5-4h4a2 2 0 012 2v1H8V5a2 2 0 012-2zm-4 4h12" />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <nav class="flex justify-end items-center gap-x-1" aria-label="Pagination">
+        <button type="button" class="min-h-[38px] min-w-[38px] py-2 px-2.5 inline-flex jusify-center items-center gap-x-2 text-sm rounded-lg text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none" aria-label="Previous">
+          <svg class="shrink-0 size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          <span class="sr-only">Previous</span>
+        </button>
+        <div class="flex items-center gap-x-1">
+          <button type="button" class="min-h-[38px] min-w-[38px] flex justify-center items-center text-gray-800 hover:bg-gray-100 py-2 px-3 text-sm rounded-lg focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">1</button>
+          <button type="button" class="min-h-[38px] min-w-[38px] flex justify-center items-center text-gray-800 hover:bg-gray-100 py-2 px-3 text-sm rounded-lg focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">2</button>
+          <button type="button" class="min-h-[38px] min-w-[38px] flex justify-center items-center text-gray-800 hover:bg-gray-100 py-2 px-3 text-sm rounded-lg focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">3</button>
+        </div>
+        <button type="button" class="min-h-[38px] min-w-[38px] py-2 px-2.5 inline-flex jusify-center items-center gap-x-2 text-sm rounded-lg text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none" aria-label="Next">
+          <span class="sr-only">Next</span>
+          <svg class="shrink-0 size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </nav>      
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('addButton').addEventListener('click', function() {
+    Swal.fire({
+          title: 'Data sudah benar?',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#48bb78',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Simpan'
+      }).then((result) => {
+          if (result.isConfirmed) {
+              Swal.fire(
+                  'Disimpan',
+                  'Data telah berhasil disimpan',
+                  'success'
+              )
+          }
+      })
+  });
+
+  document.getElementById('simpanButton').addEventListener('click', function() {
+    Swal.fire({
+          title: 'Data sudah benar?',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#48bb78',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Simpan'
+      }).then((result) => {
+          if (result.isConfirmed) {
+              Swal.fire(
+                  'Disimpan',
+                  'Data telah berhasil disimpan',
+                  'success'
+              )
+          }
+      })
+  });
+
+  document.getElementById('deleteButton').addEventListener('click', function() {
+    Swal.fire({
+          title: 'Anda Yakin?',
+          text: "Data akan terhapus dari tabel",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#48bb78',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Hapus'
+      }).then((result) => {
+          if (result.isConfirmed) {
+              Swal.fire(
+                  'Data Dihapus',
+                  'Data anda telah terhapus',
+                  'success'
+              )
+          }
+      })
+  });
+  
+</script>
+@endsection

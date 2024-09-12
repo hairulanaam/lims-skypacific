@@ -108,7 +108,7 @@
               <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">PIC</th>
               <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Dokumen</th>
               <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Jenis Kalibrasi</th>
-              <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Action</th>
+              <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Action</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-200">
@@ -118,7 +118,7 @@
               <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">Skylab Manager</td>
               <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">dokumen.pdf</td>
               <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">Jenis</td>             
-              <td class="px-6 py-4 whitespace-nowrap   text-sm flex gap-x-1">
+              <td class="px-6 py-4 whitespace-nowrap text-sm justify-center flex gap-x-1">
                 {{-- <button type="button" class="py-1.5 px-1.5 items-center rounded-lg justify-center bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-scroll-inside-body-modal-2" data-hs-overlay="#hs-scroll-inside-body-modal-2">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17v2h2l9-9-2-2-9 9zm12-8l2 2 4-4-2-2-4 4z" />

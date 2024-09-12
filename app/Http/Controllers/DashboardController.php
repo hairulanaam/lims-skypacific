@@ -14,14 +14,7 @@ class DashboardController extends Controller
     // {
     //     return view('dashboard');
     // }
-    // public function supplier()
-    // {
-    //     return view('laboratory.supplier');
-    // }
-    // public function user()
-    // {
-    //     return view('laboratory.user');
-    // }
+
     public function instrument()
     {
         return view('inventory.instrument');
@@ -34,14 +27,28 @@ class DashboardController extends Controller
     {
         return view('inventory.alat-umum');
     }
-
     public function kalibrasi()
     {
         return view('kalibrasi');
     }
-
     public function maintenance()
     {
         return view('maintenance');
+    }
+    public function lab()
+    {
+        return view('masterdata.lab');
+    }
+    public function supplier()
+    {
+        return view('masterdata.supplier');
+    }
+    public function user()
+    {
+        return view('masterdata.user');
+    }
+    public function lokasi()
+    {
+        return view('masterdata.lokasi');
     }
 }

@@ -1,23 +1,26 @@
-@extends('app-template.sidebar')
+@extends('app-template.sidemenu')
 
 @section('title', 'Supplier')
-@section('navbar-title', 'Supplier')
+
+@section('page-title', 'Supplier')
+@section('breadcrumb-menu', 'Master Data')
+@section('breadcrumb-submenu', 'Supplier')
 
 @section('content')
-<div class="flex flex-col p-6 bg-white rounded-md shadow-sm">
-  <div class="flex justify-between mb-4">
-    <button type="button" class="px-4 h-10 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-scale-animation-modal-1" data-hs-overlay="#hs-scale-animation-modal-1">
+<div class="flex flex-col p-5 bg-white rounded-xl shadow-sm">
+  <div class="flex flex-col sm:flex-row sm:justify-between mb-4">
+    <button type="button" class="self-start w-auto px-4 h-10 mb-2 sm:mb-0 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-slide-down-animation-modal" data-hs-overlay="#hs-slide-down-animation-modal">
       Add
     </button>
     
-    <div id="hs-scale-animation-modal-1" class="hs-overlay hidden size-full fixed top-0 start-0 z-[80] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="hs-scale-animation-modal-label-1">
-      <div class="hs-overlay-animation-target hs-overlay-open:scale-100 hs-overlay-open:opacity-100 scale-95 opacity-0 ease-in-out transition-all duration-200 sm:max-w-3xl sm:w-full m-3 sm:mx-auto min-h-[calc(100%-3.5rem)] flex items-center">
-        <div class="w-full flex flex-col bg-white border shadow-sm rounded-xl pointer-events-auto">
-          <div class="flex justify-between items-center py-3 px-4 border-b">
-            <h3 id="hs-scale-animation-modal-label-1" class="font-bold text-gray-800">
-              Tambah Supplier
+    <div id="hs-slide-down-animation-modal" class="hs-overlay hidden size-full fixed top-0 start-0 z-[300] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="hs-slide-down-animation-modal-label">
+      <div class="hs-overlay-animation-target hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-md sm:w-full m-3 sm:mx-auto">
+        <div class="flex flex-col bg-white border shadow-sm rounded-xl pointer-events-auto">
+          <div class="flex justify-between items-center py-1.5 px-4 border-b">
+            <h3 id="hs-slide-down-animation-modal-label" class="font-bold text-gray-800">
+              Add Supplier
             </h3>
-            <button type="button" class="size-8 inline-flex justify-center items-center gap-x-2 rounded-full border border-transparent bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200 disabled:opacity-50 disabled:pointer-events-none" aria-label="Close" data-hs-overlay="#hs-scale-animation-modal-1">
+            <button type="button" class="size-8 inline-flex justify-center items-center gap-x-2 rounded-full border border-transparent bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200 disabled:opacity-50 disabled:pointer-events-none" aria-label="Close" data-hs-overlay="#hs-slide-down-animation-modal">
               <span class="sr-only">Close</span>
               <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 6 6 18"></path>
@@ -26,98 +29,97 @@
             </button>
           </div>
           <div class="p-4 overflow-y-auto text-start">
-            <div class="grid grid-cols-12 gap-2 mb-4">
-              <div class="col-span-6">
-                  <label class="block text-sm font-medium mb-2">Nama</label>
-                  <input type="text" class="py-3 px-2 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
-              </div>
-
-              <div class="col-span-6">
-                <label class="block text-sm font-medium mb-2">Email</label>
-                <input type="email" class="py-3 px-2 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
-              </div>
-            </div>
-          
-            <div class="grid grid-cols-12 gap-2 text-start mb-4">
-              <div class="col-span-6">
-                <label class="block text-sm font-medium mb-2">Phone Number</label>
-                <input type="text" class="py-3 px-2 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
-              </div>
-
-              <div class="col-span-6">
-                <label class="block text-sm font-medium mb-2">PIC</label>
-                <input type="text" class="py-3 px-2 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
-              </div>
+            <div class="mb-2">
+              <label class="block text-sm font-medium mb-2">Nama</label>
+              <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
             </div>
 
-            <div class="grid grid-cols-12 gap-4 text-start">
-              <div class="col-span-8">
-                <label for="textarea-label" class="block text-sm font-medium mb-2">Alamat</label>
-                <textarea id="textarea-label" class="py-3 px-4 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none" rows="4" placeholder=""></textarea>
-              </div>             
+            <div class="mb-2">
+              <label class="block text-sm font-medium mb-2">Email</label>
+              <input type="email" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
             </div>
+
+            <div class="mb-2">
+              <label class="block text-sm font-medium mb-2">Alamat</label>
+              <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
+            </div>
+
+            <div class="mb-2">
+              <label class="block text-sm font-medium mb-2">Phone Number</label>
+              <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
+            </div>
+
+            <div class="mb-2">
+              <label class="block text-sm font-medium mb-2">PIC</label>
+              <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
+            </div>
+            
           </div>
-
-          <div class="flex justify-end items-center gap-x-2 py-3 px-4 border-t">
-            <button type="button" class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none">
-              Tambah
+          <div class="flex justify-end items-center gap-x-2 py-1.5 px-4 border-t">
+            <button id="addButton" type="button" class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-green-600 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none">
+              Add
             </button>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="relative text-gray-600">
-      <input class="border-1 border-gray-300 bg-white h-10 px-5 pr-16 rounded-lg text-sm focus:outline-none"
-        type="search" name="search" placeholder="Search">
-      <button type="submit" class="absolute right-0 top-0 mt-3 mr-4">
-        <svg class="text-gray-600 h-4 w-4 fill-current" xmlns="http://www.w3.org/2000/svg"
-          xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Capa_1" x="0px" y="0px"
-          viewBox="0 0 56.966 56.966" style="enable-background:new 0 0 56.966 56.966;" xml:space="preserve"
-          width="512px" height="512px">
-          <path
-            d="M55.146,51.887L41.588,37.786c3.486-4.144,5.396-9.358,5.396-14.786c0-12.682-10.318-23-23-23s-23,10.318-23,23  s10.318,23,23,23c4.761,0,9.298-1.436,13.177-4.162l13.661,14.208c0.571,0.593,1.339,0.92,2.162,0.92  c0.779,0,1.518-0.297,2.079-0.837C56.255,54.982,56.293,53.08,55.146,51.887z M23.984,6c9.374,0,17,7.626,17,17s-7.626,17-17,17  s-17-7.626-17-17S14.61,6,23.984,6z" />
-        </svg>
-      </button>
+    <div class="w-full sm:w-auto">
+      <div class="relative max-w-xs">
+        <label class="sr-only">Search</label>
+        <input type="text" name="search" id="search" class="py-3 px-20 ps-9 block w-full border-gray-200 shadow-sm rounded-lg text-sm focus:z-10 focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="Search for items">
+        <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none ps-3">
+          <svg class="size-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </div>
+      </div>
     </div>
   </div>
-  
+
   <div class="-m-1.5 overflow-x-auto">
     <div class="p-1.5 min-w-full inline-block align-middle">
       <div class="overflow-hidden">
         <table class="min-w-full divide-y divide-gray-200">
           <thead>
             <tr>
-              <th scope="col" class="py-3 text-start text-xs font-medium text-gray-500 uppercase">Nama</th>
-              <th scope="col" class="py-3 text-start text-xs font-medium text-gray-500 uppercase">Email</th>
-              <th scope="col" class="py-3 text-start text-xs font-medium text-gray-500 uppercase">Alamat</th>
-              <th scope="col" class="py-3 text-center text-xs font-medium text-gray-500 uppercase">Phone Number</th>
-              <th scope="col" class="py-3 text-start text-xs font-medium text-gray-500 uppercase">PIC</th>
-              <th scope="col" class="py-3 text-start text-xs font-medium text-gray-500 uppercase">Action</th>
+              <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Nama</th>
+              <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Email</th>
+              <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Alamat</th>
+              <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Phone Number</th>
+              <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">PIC</th>
+              <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Action</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-200">
-            <tr>
-              <td class="py-3 whitespace-nowrap text-sm text-start font-medium text-black">PT. Maju Jaya</td>
-              <td class="py-3 whitespace-nowrap text-sm text-start text-black">majujaya@gmail.com</td>
-              <td class="py-3 whitespace-nowrap text-sm text-start text-black">Jl. Sudirman No. 123, Jakarta</td>
-              <td class="py-3 whitespace-nowrap text-sm text-center text-black">0215556667</td>
-              <td class="py-3 whitespace-nowrap text-sm text-start text-black">Skylab Manager</td>
-              <td class="py-3 whitespace-nowrap text-start text-sm font-medium flex space-x-1">                
-                <button type="button" class="py-1.5 px-1.5 items-center rounded-lg justify-center bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-scale-animation-modal-2" data-hs-overlay="#hs-scale-animation-modal-2">
+            <tr class="hover:bg-gray-100">
+              <td class="px-6 py-2 whitespace-nowrap text-sm font-medium text-gray-800">PT. Maju Jaya</td>
+              <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">majujaya@gmail.com</td>
+              <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">Jl. Sudirman No. 123, Jakarta</td>
+              <td class="px-6 py-2 whitespace-nowrap text-sm text-center text-gray-800">0215556667</td>
+              <td class="px-6 py-2 whitespace-nowrap text-sm text-center text-gray-800">Skylab Manager</td>             
+              <td class="px-6 py-4 whitespace-nowrap text-sm justify-center flex gap-x-1">
+                {{-- <button type="button" class="py-1.5 px-1.5 items-center rounded-lg justify-center bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-scroll-inside-body-modal-2" data-hs-overlay="#hs-scroll-inside-body-modal-2">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17v2h2l9-9-2-2-9 9zm12-8l2 2 4-4-2-2-4 4z" />
                     </svg>
+                </button>     --}}
+                
+                <button type="button" class="py-1.5 px-1.5 items-center rounded-lg justify-center bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-scroll-inside-body-modal" data-hs-overlay="#hs-scroll-inside-body-modal">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17v2h2l9-9-2-2-9 9zm12-8l2 2 4-4-2-2-4 4z" />
+                  </svg>
                 </button>
                 
-                <div id="hs-scale-animation-modal-2" class="hs-overlay hidden size-full fixed top-0 start-0 z-[80] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="hs-scale-animation-modal-label-2">
-                  <div class="hs-overlay-animation-target hs-overlay-open:scale-100 hs-overlay-open:opacity-100 scale-95 opacity-0 ease-in-out transition-all duration-200 sm:max-w-3xl sm:w-full m-3 sm:mx-auto min-h-[calc(100%-3.5rem)] flex items-center">
-                    <div class="w-full flex flex-col bg-white border shadow-sm rounded-xl pointer-events-auto">
-                      <div class="flex justify-between items-center py-3 px-4 border-b">
-                        <h3 id="hs-scale-animation-modal-label-2" class="font-bold text-gray-800">
-                          Detail Supplier
+                <div id="hs-scroll-inside-body-modal" class="hs-overlay hidden size-full fixed top-0 start-0 z-[300] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="hs-scroll-inside-body-modal-label">
+                  <div class="hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-lg sm:w-full m-3 h-[calc(100%-3.5rem)] sm:mx-auto">
+                    <div class="max-h-full overflow-hidden flex flex-col bg-white border shadow-sm rounded-xl pointer-events-auto">
+                      <div class="flex justify-between items-center py-1.5 px-4 border-b">
+                        <h3 id="hs-scroll-inside-body-modal-label" class="font-bold text-gray-800">
+                          Edit Supplier
                         </h3>
-                        <button type="button" class="size-8 inline-flex justify-center items-center gap-x-2 rounded-full border border-transparent bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200 disabled:opacity-50 disabled:pointer-events-none" aria-label="Close" data-hs-overlay="#hs-scale-animation-modal-2">
+                        <button type="button" class="size-8 inline-flex justify-center items-center gap-x-2 rounded-full border border-transparent bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200 disabled:opacity-50 disabled:pointer-events-none" aria-label="Close" data-hs-overlay="#hs-scroll-inside-body-modal">
                           <span class="sr-only">Close</span>
                           <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 6 6 18"></path>
@@ -126,44 +128,37 @@
                         </button>
                       </div>
                       <div class="p-4 overflow-y-auto text-start">
-                        <div class="grid grid-cols-12 gap-2 mb-4">
-                          <div class="col-span-6">
-                              <label class="block text-sm font-medium mb-2">Nama</label>
-                              <input type="text" class="py-3 px-2 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none" value="PT. Maju Jaya">
-                          </div>
-            
-                          <div class="col-span-6">
-                            <label class="block text-sm font-medium mb-2">Email</label>
-                            <input type="email" class="py-3 px-2 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none" value="majujaya@gmail.com">
-                          </div>
+                        <div class="mb-2">
+                          <label class="block text-sm font-medium mb-2">Nama</label>
+                          <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="PT. Maju Jaya">
                         </div>
-                      
-                        <div class="grid grid-cols-12 gap-2 text-start mb-4">
+            
+                        <div class="mb-2">
+                          <label class="block text-sm font-medium mb-2">Email</label>
+                          <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="majujaya@gmail.com">
+                        </div>
+            
+                        <div class="mb-2">
+                          <label class="block text-sm font-medium mb-2">Alamat</label>
+                          <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="Jl. Sudirman No. 123, Jakarta">
+                        </div>
+            
+                        <div class="grid grid-cols-12 gap-2 mb-2">
                           <div class="col-span-6">
                             <label class="block text-sm font-medium mb-2">Phone Number</label>
-                            <input type="text" class="py-3 px-2 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none" value="0215556667">
+                            <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="0215556667">
                           </div>
             
                           <div class="col-span-6">
                             <label class="block text-sm font-medium mb-2">PIC</label>
-                            <input type="text" class="py-3 px-2 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none" value="Skylab Manager">
+                            <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="Skylab Manager">
                           </div>
                         </div>
+                        
             
-                        <div class="grid grid-cols-12 gap-4 text-start">
-                          <div class="col-span-8">
-                            <label for="textarea-label" class="block text-sm font-medium mb-2">Alamat</label>
-                            <textarea id="textarea-label" class="py-3 px-2 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none" rows="4" value="Jl. Sudirman No. 123, Jakarta"></textarea>
-                          </div>             
-                        </div>
                       </div>
-
-                      <div class="flex justify-end items-center gap-x-2 py-3 px-4 border-t">
-                        <button type="button" class="py-2 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-blue-500 text-black hover:border-blue-600 hover:text-blue-600 focus:outline-none focus:border-blue-600 focus:text-blue-600 disabled:opacity-50 disabled:pointer-events-none">
-                          Edit
-                        </button>
-
-                        <button type="button" class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none">
+                      <div class="flex justify-end items-center gap-x-2 py-1.5 px-4 border-t">
+                        <button id="simpanButton" type="button" class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none">
                           Simpan
                         </button>
                       </div>
@@ -181,49 +176,87 @@
           </tbody>
         </table>
       </div>
+      <nav class="flex justify-end items-center gap-x-1" aria-label="Pagination">
+        <button type="button" class="min-h-[38px] min-w-[38px] py-2 px-2.5 inline-flex jusify-center items-center gap-x-2 text-sm rounded-lg text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none" aria-label="Previous">
+          <svg class="shrink-0 size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          <span class="sr-only">Previous</span>
+        </button>
+        <div class="flex items-center gap-x-1">
+          <button type="button" class="min-h-[38px] min-w-[38px] flex justify-center items-center text-gray-800 hover:bg-gray-100 py-2 px-3 text-sm rounded-lg focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">1</button>
+          <button type="button" class="min-h-[38px] min-w-[38px] flex justify-center items-center text-gray-800 hover:bg-gray-100 py-2 px-3 text-sm rounded-lg focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">2</button>
+          <button type="button" class="min-h-[38px] min-w-[38px] flex justify-center items-center text-gray-800 hover:bg-gray-100 py-2 px-3 text-sm rounded-lg focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">3</button>
+        </div>
+        <button type="button" class="min-h-[38px] min-w-[38px] py-2 px-2.5 inline-flex jusify-center items-center gap-x-2 text-sm rounded-lg text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none" aria-label="Next">
+          <span class="sr-only">Next</span>
+          <svg class="shrink-0 size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </nav> 
     </div>
   </div>
-      
-  <nav class="flex justify-end items-center gap-x-1 mt-4" aria-label="Pagination">
-    <button type="button" class="min-h-[38px] min-w-[38px] py-2 px-2.5 inline-flex justify-center items-center gap-x-2 text-sm rounded-lg border border-transparent text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none" aria-label="Previous">
-      <svg class="shrink-0 size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m15 18-6-6 6-6"></path>
-      </svg>
-      <span class="sr-only">Previous</span>
-    </button>
-    <div class="flex items-center gap-x-1">
-      <button type="button" class="min-h-[38px] min-w-[38px] flex justify-center items-center border border-gray-200 text-gray-800 py-2 px-3 text-sm rounded-lg focus:outline-none focus:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none" aria-current="page">1</button>
-      <button type="button" class="min-h-[38px] min-w-[38px] flex justify-center items-center border border-transparent text-gray-800 hover:bg-gray-100 py-2 px-3 text-sm rounded-lg focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">2</button>
-      <button type="button" class="min-h-[38px] min-w-[38px] flex justify-center items-center border border-transparent text-gray-800 hover:bg-gray-100 py-2 px-3 text-sm rounded-lg focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">3</button>
-    </div>
-    <button type="button" class="min-h-[38px] min-w-[38px] py-2 px-2.5 inline-flex justify-center items-center gap-x-2 text-sm rounded-lg border border-transparent text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none" aria-label="Next">
-      <span class="sr-only">Next</span>
-      <svg class="shrink-0 size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m9 18 6-6-6-6"></path>
-      </svg>
-    </button>
-  </nav>
 </div>
 
 <script>
-  document.getElementById('deleteButton').addEventListener('click', function() {
-      Swal.fire({
-          title: 'Are you sure?',
-          text: "You won't be able to revert this!",
+  document.getElementById('addButton').addEventListener('click', function() {
+    Swal.fire({
+          title: 'Data sudah benar?',
           icon: 'warning',
           showCancelButton: true,
-          confirmButtonColor: '#3085d6',
+          confirmButtonColor: '#48bb78',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, delete it!'
+          confirmButtonText: 'Simpan'
       }).then((result) => {
           if (result.isConfirmed) {
               Swal.fire(
-                  'Deleted!',
-                  'Your file has been deleted.',
+                  'Disimpan',
+                  'Data telah berhasil disimpan',
                   'success'
               )
           }
       })
   });
+
+  document.getElementById('simpanButton').addEventListener('click', function() {
+    Swal.fire({
+          title: 'Data sudah benar?',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#48bb78',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Simpan'
+      }).then((result) => {
+          if (result.isConfirmed) {
+              Swal.fire(
+                  'Disimpan',
+                  'Data telah berhasil disimpan',
+                  'success'
+              )
+          }
+      })
+  });
+
+  document.getElementById('deleteButton').addEventListener('click', function() {
+    Swal.fire({
+          title: 'Anda Yakin?',
+          text: "Data akan terhapus dari tabel",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#48bb78',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Hapus'
+      }).then((result) => {
+          if (result.isConfirmed) {
+              Swal.fire(
+                  'Data Dihapus',
+                  'Data anda telah terhapus',
+                  'success'
+              )
+          }
+      })
+  });
+  
 </script>
 @endsection

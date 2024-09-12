@@ -7,7 +7,7 @@
 @section('breadcrumb-submenu', 'Instrument')
 
 @section('content')
-<div class="flex flex-col p-5 bg-white rounded-xl shadow-sm">
+<div class="flex flex-col p-5 bg-white rounded-md shadow-sm">
   <div class="flex flex-col sm:flex-row sm:justify-between mb-4">
     <button type="button" class="self-start w-auto px-4 h-10 mb-2 sm:mb-0 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-scroll-inside-body-modal-1" data-hs-overlay="#hs-scroll-inside-body-modal-1">
       Add
@@ -118,31 +118,60 @@
             </div>
           
             <div class="grid grid-cols-12 gap-2 text-start mb-4">
-              <div class="col-span-3">
+              <div class="col-span-6">
                 <label class="block text-sm font-medium mb-2">Merk</label>
                 <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
               </div>
 
-              <div class="col-span-3">
+              <div class="col-span-6">
                 <label class="block text-sm font-medium mb-2">Tipe</label>
+                <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-2 text-start mb-4">
+              <div class="col-span-6">
+                <label class="block text-sm font-medium mb-2">Vendor</label>
                 <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
               </div>
 
               <div class="col-span-6">
-                <label class="block text-sm font-medium mb-2">Vendor</label>
+                <label class="block text-sm font-medium mb-2">Lokasi</label>
                 <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
               </div>
             </div>
 
             <div class="grid grid-cols-12 gap-2 text-start">
               <div class="col-span-6">
-                <label class="block text-sm font-medium mb-2">Lokasi</label>
+                <label class="block text-sm font-medium mb-2">Parameter</label>
                 <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
               </div>
 
               <div class="col-span-6">
-                <label class="block text-sm font-medium mb-2">Parameter</label>
-                <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
+                <label class="block text-sm font-medium mb-2">File</label>
+                <div class="mb-2" data-hs-file-upload='{
+                  "url": "/upload",
+                  "maxFiles": 1,
+                  "singleton": true
+                }'>
+                  <template data-hs-file-upload-preview="">
+                    <div class="flex items-center w-full">
+                      <span class="grow-0 overflow-hidden truncate" data-hs-file-upload-file-name=""></span>
+                      <span class="grow-0">.</span>
+                      <span class="grow-0" data-hs-file-upload-file-ext=""></span>
+                    </div>
+                  </template>
+                
+                  <button type="button" class="relative flex w-full border overflow-hidden border-gray-200 shadow-sm rounded-lg text-sm focus:outline-none focus:z-10 focus:border-green-500 disabled:opacity-50 disabled:pointer-events-none">
+                    <span class="h-full py-3 px-2 bg-gray-100 text-nowrap">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" style="fill: #808080;transform: ;msFilter:;"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm8 7h-1V4l5 5h-4z"></path></svg>
+                    </span>
+                    <span class="group grow flex overflow-hidden h-full py-3 px-2" data-hs-file-upload-previews="">
+                      <span class="group-has-[div]:hidden text-gray-400">No Chosen File</span>
+                    </span>
+                    <span class="absolute top-0 left-0 w-full h-full" data-hs-file-upload-trigger=""></span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -241,31 +270,60 @@
                         </div>
                       
                         <div class="grid grid-cols-12 gap-2 text-start mb-4">
-                          <div class="col-span-3">
+                          <div class="col-span-6">
                             <label class="block text-sm font-medium mb-2">Merk</label>
                             <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="Nikon">
                           </div>
 
-                          <div class="col-span-3">
+                          <div class="col-span-6">
                             <label class="block text-sm font-medium mb-2">Tipe</label>
                             <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="E100">
-                          </div>
-
-                          <div class="col-span-6">
-                            <label class="block text-sm font-medium mb-2">Vendor</label>
-                            <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="PT. Microscope">
                           </div>
                         </div>
 
                         <div class="grid grid-cols-12 gap-2 text-start mb-6">
                           <div class="col-span-6">
-                            <label class="block text-sm font-medium mb-2">Lokasi</label>
-                            <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="Lab Biologi">
+                            <label class="block text-sm font-medium mb-2">Vendor</label>
+                            <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="PT. Microscope">
                           </div>
 
                           <div class="col-span-6">
+                            <label class="block text-sm font-medium mb-2">Lokasi</label>
+                            <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="Lab Biologi">
+                          </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 gap-2 text-start mb-6">
+                          <div class="col-span-6">
                             <label class="block text-sm font-medium mb-2">Parameter</label>
                             <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="Electron">
+                          </div>
+
+                          <div class="col-span-6">
+                            <label class="block text-sm font-medium mb-2">File</label>
+                            <div class="mb-2" data-hs-file-upload='{
+                              "url": "/upload",
+                              "maxFiles": 1,
+                              "singleton": true
+                            }'>
+                              <template data-hs-file-upload-preview="">
+                                <div class="flex items-center w-full">
+                                  <span class="grow-0 overflow-hidden truncate" data-hs-file-upload-file-name=""></span>
+                                  <span class="grow-0">.</span>
+                                  <span class="grow-0" data-hs-file-upload-file-ext=""></span>
+                                </div>
+                              </template>
+                            
+                              <button type="button" class="relative flex w-full border overflow-hidden border-gray-200 shadow-sm rounded-lg text-sm focus:outline-none focus:z-10 focus:border-green-500 disabled:opacity-50 disabled:pointer-events-none">
+                                <span class="h-full py-3 px-2 bg-gray-100 text-nowrap">
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" style="fill: #808080;transform: ;msFilter:;"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm8 7h-1V4l5 5h-4z"></path></svg>
+                                </span>
+                                <span class="group grow flex overflow-hidden h-full py-3 px-2" data-hs-file-upload-previews="">
+                                  <span class="group-has-[div]:hidden text-gray-400">No Chosen File</span>
+                                </span>
+                                <span class="absolute top-0 left-0 w-full h-full" data-hs-file-upload-trigger=""></span>
+                              </button>
+                            </div>
                           </div>
                         </div>
 
@@ -396,28 +454,6 @@
 
                           <div class="col-span-5">
                             <label class="block text-sm font-medium mb-2">Tahun Beli</label>
-                            <div class="relative">
-                              <input type="text" class="peer py-3 px-4 ps-9 block w-full bg-gray-100 border-transparent rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none">
-                              <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none ps-2 peer-disabled:opacity-50 peer-disabled:pointer-events-none">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: #808080;transform: ;msFilter:;"><path d="M5 22h14c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2h-2V2h-2v2H9V2H7v2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2zM5 7h14v2H5V7z"></path></svg>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div class="grid grid-cols-10 gap-2 text-start mb-2">
-                          <div class="col-span-5">
-                            <label class="block text-sm font-medium mb-2">Tahun Kalibrasi</label>
-                            <div class="relative">
-                              <input type="text" class="peer py-3 px-4 ps-9 block w-full bg-gray-100 border-transparent rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none">
-                              <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none ps-2 peer-disabled:opacity-50 peer-disabled:pointer-events-none">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: #808080;transform: ;msFilter:;"><path d="M5 22h14c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2h-2V2h-2v2H9V2H7v2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2zM5 7h14v2H5V7z"></path></svg>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="col-span-5">
-                            <label class="block text-sm font-medium mb-2">Tahun Maintenance</label>
                             <div class="relative">
                               <input type="text" class="peer py-3 px-4 ps-9 block w-full bg-gray-100 border-transparent rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none">
                               <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none ps-2 peer-disabled:opacity-50 peer-disabled:pointer-events-none">

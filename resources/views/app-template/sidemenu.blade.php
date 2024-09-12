@@ -18,8 +18,9 @@
 	<!-- SIDEBAR -->
 	<section id="sidebar">
 		<a href="#" class="brand">
-            <img src="{{ asset('images/keycloud.png') }}" alt="">
-        </a>
+			<img src="{{ asset('images/logo-sky.png') }}" alt="" class="image-brand">
+			<img src="{{ asset('images/text-sky.png') }}" alt="" class="text-brand">
+		</a>
 		<ul class="side-menu">
 			<li><a href="#" class="active"><i class='bx bxs-dashboard icon' ></i>Dashboard</a></li>
 			<li class="divider" data-text="menu">Menu</li>
@@ -45,9 +46,10 @@
 			<li>
 				<a href="#"><i class='bx bxs-notepad icon' ></i>Master Data<i class='bx bx-chevron-right icon-right' ></i></a>
 				<ul class="side-dropdown">
-					<li><a href="#">Lab</a></li>
-					<li><a href="#">Supplier</a></li>
-					<li><a href="#">User</a></li>
+					<li><a href="{{ route('page.lab') }}">Lab</a></li>
+					<li><a href="{{ route('page.supplier') }}">Supplier</a></li>
+					<li><a href="{{ route('page.user') }}">User</a></li>
+					<li><a href="{{ route('page.lokasi') }}">Lokasi</a></li>
 				</ul>
 			</li>
 		</ul>
@@ -92,7 +94,7 @@
                   <a class="flex items-center text-sm text-gray-800 font-semibold hover:text-blue-600 focus:outline-none focus:text-blue-600" href="#">
                     @yield('breadcrumb-menu', '')
                   </a>
-                  <svg class="shrink-0 size-5 text-gray-400 dark:text-neutral-600 mx-2" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <svg class="shrink-0 size-5 text-gray-400" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M6 13L10 3" stroke="currentColor" stroke-linecap="round"></path>
                   </svg>
                 </li>
