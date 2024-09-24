@@ -7,7 +7,7 @@
 @section('breadcrumb-submenu', 'Supplier')
 
 @section('content')
-<div class="flex flex-col p-5 bg-white rounded-xl shadow-sm">
+<div class="flex flex-col p-5 bg-white rounded-md shadow-sm">
   <div class="flex flex-col sm:flex-row sm:justify-between mb-4">
     <button type="button" class="self-start w-auto px-4 h-10 mb-2 sm:mb-0 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-slide-down-animation-modal" data-hs-overlay="#hs-slide-down-animation-modal">
       Add
@@ -113,7 +113,7 @@
                 </button>
                 
                 <div id="hs-scroll-inside-body-modal" class="hs-overlay hidden size-full fixed top-0 start-0 z-[300] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="hs-scroll-inside-body-modal-label">
-                  <div class="hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-lg sm:w-full m-3 h-[calc(100%-3.5rem)] sm:mx-auto">
+                  <div class="hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-md sm:w-full m-3 h-[calc(100%-3.5rem)] sm:mx-auto">
                     <div class="max-h-full overflow-hidden flex flex-col bg-white border shadow-sm rounded-xl pointer-events-auto">
                       <div class="flex justify-between items-center py-1.5 px-4 border-b">
                         <h3 id="hs-scroll-inside-body-modal-label" class="font-bold text-gray-800">
@@ -142,20 +142,17 @@
                           <label class="block text-sm font-medium mb-2">Alamat</label>
                           <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="Jl. Sudirman No. 123, Jakarta">
                         </div>
-            
-                        <div class="grid grid-cols-12 gap-2 mb-2">
-                          <div class="col-span-6">
-                            <label class="block text-sm font-medium mb-2">Phone Number</label>
-                            <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="0215556667">
-                          </div>
-            
-                          <div class="col-span-6">
-                            <label class="block text-sm font-medium mb-2">PIC</label>
-                            <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="Skylab Manager">
-                          </div>
+
+                        <div class="mb-2">
+                          <label class="block text-sm font-medium mb-2">Phone Number</label>
+                          <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="0215556667">
                         </div>
-                        
-            
+          
+                        <div class="mb-2">
+                          <label class="block text-sm font-medium mb-2">PIC</label>
+                          <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="Skylab Manager">
+                        </div>
+                      
                       </div>
                       <div class="flex justify-end items-center gap-x-2 py-1.5 px-4 border-t">
                         <button id="simpanButton" type="button" class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none">

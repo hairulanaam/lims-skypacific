@@ -6,14 +6,14 @@
 @section('breadcrumb-menu', 'Maintenance')
 
 @section('content')
-<div class="flex flex-col p-5 bg-white rounded-xl shadow-sm">
+<div class="flex flex-col p-5 bg-white rounded-md shadow-sm">
   <div class="flex flex-col sm:flex-row sm:justify-between mb-4">
     <button type="button" class="self-start w-auto px-4 h-10 mb-2 sm:mb-0 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-slide-down-animation-modal" data-hs-overlay="#hs-slide-down-animation-modal">
       Add
     </button>
     
     <div id="hs-slide-down-animation-modal" class="hs-overlay hidden size-full fixed top-0 start-0 z-[300] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="hs-slide-down-animation-modal-label">
-      <div class="hs-overlay-animation-target hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-sm sm:w-full m-3 sm:mx-auto">
+      <div class="hs-overlay-animation-target hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-md sm:w-full m-3 sm:mx-auto">
         <div class="flex flex-col bg-white border shadow-sm rounded-xl pointer-events-auto">
           <div class="flex justify-between items-center py-1.5 px-4 border-b">
             <h3 id="hs-slide-down-animation-modal-label" class="font-bold text-gray-800">
@@ -28,8 +28,18 @@
             </button>
           </div>
           <div class="p-4 overflow-y-auto text-start">
+            <div class="mb-2">
+              <label class="block text-sm font-medium mb-2">Nama Alat</label>
+              <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
+            </div>
+
+            <div class="mb-2">
+              <label class="block text-sm font-medium mb-2">PIC</label>
+              <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="">
+            </div>
+            
             <div class="">
-              <label class="block text-sm font-medium mb-2">Upload File</label>
+              <label class="block text-sm font-medium mb-2">Upload Berita Acara</label>
               <div class="mb-2" data-hs-file-upload='{
                 "url": "/upload",
                 "maxFiles": 1,
@@ -112,7 +122,7 @@
                 </button>
                 
                 <div id="hs-scroll-inside-body-modal" class="hs-overlay hidden size-full fixed top-0 start-0 z-[300] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="hs-scroll-inside-body-modal-label">
-                  <div class="hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-lg sm:w-full m-3 h-[calc(100%-3.5rem)] sm:mx-auto">
+                  <div class="hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-md sm:w-full m-3 h-[calc(100%-3.5rem)] sm:mx-auto">
                     <div class="max-h-full overflow-hidden flex flex-col bg-white border shadow-sm rounded-xl pointer-events-auto">
                       <div class="flex justify-between items-center py-1.5 px-4 border-b">
                         <h3 id="hs-scroll-inside-body-modal-label" class="font-bold text-gray-800">
@@ -133,7 +143,7 @@
                         </div>
             
                         <div class="mb-2">
-                          <label class="block text-sm font-medium mb-2">Tgl Kalibrasi</label>
+                          <label class="block text-sm font-medium mb-2">Tanggal Maintenance</label>
                           <div class="relative">
                             <input type="text" class="peer py-3 px-4 ps-9 block w-full bg-gray-100 border-transparent rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="2024-05-10">
                             <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none ps-2 peer-disabled:opacity-50 peer-disabled:pointer-events-none">
@@ -173,6 +183,17 @@
                             </button>
                           </div>
                         </div>
+
+                        <div class="mb-2">
+                          <label class="block text-sm font-medium mb-2">Keterangan Progres</label>
+                          <textarea class="py-3 px-3 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" rows="3">Draft diterima</textarea>
+                        </div>
+
+                        <div class="mb-2">
+                          <label class="block text-sm font-medium mb-2">Keterangan Maintenance</label>
+                          <textarea class="py-3 px-3 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" rows="3"></textarea>
+                        </div>
+                        
                       </div>
                       <div class="flex justify-end items-center gap-x-2 py-1.5 px-4 border-t">
                         <button id="simpanButton" type="button" class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none">
@@ -193,6 +214,25 @@
           </tbody>
         </table>
       </div>
+      <nav class="flex justify-end items-center gap-x-1" aria-label="Pagination">
+        <button type="button" class="min-h-[38px] min-w-[38px] py-2 px-2.5 inline-flex jusify-center items-center gap-x-2 text-sm rounded-lg text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none" aria-label="Previous">
+          <svg class="shrink-0 size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          <span class="sr-only">Previous</span>
+        </button>
+        <div class="flex items-center gap-x-1">
+          <button type="button" class="min-h-[38px] min-w-[38px] flex justify-center items-center text-gray-800 hover:bg-gray-100 py-2 px-3 text-sm rounded-lg focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">1</button>
+          <button type="button" class="min-h-[38px] min-w-[38px] flex justify-center items-center text-gray-800 hover:bg-gray-100 py-2 px-3 text-sm rounded-lg focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">2</button>
+          <button type="button" class="min-h-[38px] min-w-[38px] flex justify-center items-center text-gray-800 hover:bg-gray-100 py-2 px-3 text-sm rounded-lg focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">3</button>
+        </div>
+        <button type="button" class="min-h-[38px] min-w-[38px] py-2 px-2.5 inline-flex jusify-center items-center gap-x-2 text-sm rounded-lg text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none" aria-label="Next">
+          <span class="sr-only">Next</span>
+          <svg class="shrink-0 size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </nav> 
     </div>
   </div>
 </div>

@@ -3,13 +3,13 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+	<link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+	<script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="{{ asset('css/sidemenu.css') }}">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    @vite('resources/css/app.css')
+	@vite('resources/css/app.css')
     @vite('resources/js/app.js')
     <title>@yield('title')</title>
 </head>
@@ -22,8 +22,8 @@
 			<img src="{{ asset('images/text-sky.png') }}" alt="" class="text-brand">
 		</a>
 		<ul class="side-menu">
-			<li><a href="#" class="active"><i class='bx bxs-dashboard icon' ></i>Dashboard</a></li>
-			<li class="divider" data-text="menu">Menu</li>
+			<li><a href="#" class=""><i class='bx bxs-dashboard bx-rotate-180 icon'></i>Dashboard</a></li>
+			{{-- <li class="divider" data-text="menu">Menu</li> --}}
 			<li>
 				<a href="#"><i class='bx bxs-inbox icon' ></i>Inventory<i class='bx bx-chevron-right icon-right' ></i></a>
 				<ul class="side-dropdown">
@@ -66,8 +66,10 @@
 	<section id="content">
 		<!-- NAVBAR -->
 		<nav>
-			<i class='bx bx-menu toggle-sidebar' ></i>
-			<form action="#">
+			<i class='toggle-sidebar ' >
+				<img src="{{ asset('images/menu.png') }}" alt="" class="w-8 h-auto m-1">
+			</i>
+			<form action="#" class="">
 				<div class="form-group">
 					<input type="text" placeholder="Search...">
 					<i class='bx bx-search icon' ></i>
@@ -87,11 +89,11 @@
 
 		<!-- MAIN -->
 		<main>
-            <h1 class="font-bold text-2xl mb-1">@yield('page-title', '')</h1>
+            {{-- <h1 class="font-bold text-2xl mb-1">@yield('page-title', '')</h1> --}}
             
             <ol class="flex items-center whitespace-nowrap mb-5">
                 <li class="inline-flex items-center">
-                  <a class="flex items-center text-sm text-gray-800 font-semibold hover:text-blue-600 focus:outline-none focus:text-blue-600" href="#">
+                  <a class="flex items-center text-md text-gray-800 font-semibold hover:text-green-700 focus:outline-none focus:text-green-700" href="#">
                     @yield('breadcrumb-menu', '')
                   </a>
                   <svg class="shrink-0 size-5 text-gray-400" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -99,7 +101,7 @@
                   </svg>
                 </li>
                 <li class="inline-flex items-center">
-                  <a class="flex items-center text-sm text-gray-500 hover:text-blue-600 focus:outline-none focus:text-blue-600" href="#">
+                  <a class="flex items-center text-sm text-gray-500 hover:text-green-700 focus:outline-none focus:text-green-700" href="#">
                     @yield('breadcrumb-submenu', '')
                   </a>
                 </li>
@@ -245,7 +247,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script type="text/javascript" src="https://unpkg.com/external-svg-loader@1.0.0/svg-loader.min.js" async></script>
-	<script src="./node_modules/lodash/lodash.min.js"></script>
-	<script src="./node_modules/dropzone/dist/dropzone-min.js"></script>
+	{{-- <script src="./node_modules/lodash/lodash.min.js"></script>
+	<script src="./node_modules/dropzone/dist/dropzone-min.js"></script> --}}
 </body>
 </html>

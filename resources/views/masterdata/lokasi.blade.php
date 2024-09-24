@@ -7,7 +7,7 @@
 @section('breadcrumb-submenu', 'Lokasi')
 
 @section('content')
-<div class="flex flex-col p-5 bg-white rounded-xl shadow-sm">
+<div class="flex flex-col p-5 bg-white rounded-md shadow-sm">
   <div class="flex flex-col sm:flex-row sm:justify-between mb-4">
     <button type="button" class="self-start w-auto px-4 h-10 mb-2 sm:mb-0 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-green-500 text-white hover:bg-green-700 focus:outline-none focus:bg-green-700 disabled:opacity-50 disabled:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="hs-slide-down-animation-modal" data-hs-overlay="#hs-slide-down-animation-modal">
       Add

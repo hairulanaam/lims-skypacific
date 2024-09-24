@@ -1,99 +1,140 @@
-// SIDEBAR DROPDOWN
+// Ambil semua elemen dropdown
 const allDropdown = document.querySelectorAll('#sidebar .side-dropdown');
 const sidebar = document.getElementById('sidebar');
 
-allDropdown.forEach(item=> {
-	const a = item.parentElement.querySelector('a:first-child');
-	a.addEventListener('click', function (e) {
-		e.preventDefault();
+// Fungsi untuk menyimpan status dropdown ke localStorage
+function saveDropdownState() {
+    const activeDropdowns = [];
+    allDropdown.forEach((item, index) => {
+        const a = item.parentElement.querySelector('a:first-child');
+        if (a.classList.contains('active')) {
+            activeDropdowns.push(index); // Simpan index dropdown yang aktif
+        }
+    });
+    localStorage.setItem('activeDropdowns', JSON.stringify(activeDropdowns)); // Simpan di localStorage
+}
 
-		if(!this.classList.contains('active')) {
-			allDropdown.forEach(i=> {
-				const aLink = i.parentElement.querySelector('a:first-child');
+// Fungsi untuk mengembalikan state dropdown dari localStorage
+function loadDropdownState() {
+    const activeDropdowns = JSON.parse(localStorage.getItem('activeDropdowns')) || [];
+    activeDropdowns.forEach(index => {
+        const item = allDropdown[index];
+        const a = item.parentElement.querySelector('a:first-child');
+        a.classList.add('active');
+        item.classList.add('show');
+    });
+}
 
-				aLink.classList.remove('active');
-				i.classList.remove('show');
-			})
-		}
+// Panggil fungsi loadDropdownState untuk membuka dropdown yang aktif saat refresh
+loadDropdownState();
 
-		this.classList.toggle('active');
-		item.classList.toggle('show');
-	})
-})
+// Event listener untuk dropdown click
+allDropdown.forEach(item => {
+    const a = item.parentElement.querySelector('a:first-child');
+    a.addEventListener('click', function (e) {
+        e.preventDefault();
 
+        // Toggle dropdown
+        if (this.classList.contains('active')) {
+            this.classList.remove('active');
+            item.classList.remove('show');
+        } else {
+            allDropdown.forEach(i => {
+                const aLink = i.parentElement.querySelector('a:first-child');
+                aLink.classList.remove('active');
+                i.classList.remove('show');
+            });
+            this.classList.add('active');
+            item.classList.add('show');
+        }
 
+        // Simpan status dropdown ke localStorage setelah perubahan
+        saveDropdownState();
+    });
 
+    // Event listener untuk item menu di dalam dropdown
+    const dropdownLinks = item.querySelectorAll('a');
+    dropdownLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            // Simpan status dropdown ketika link di dalam dropdown diklik
+            saveDropdownState();
+        });
+    });
+});
 
+// Event listener untuk menu utama di sidebar
+const sideMenuLinks = document.querySelectorAll('#sidebar .side-menu > li > a');
+const currentUrl = window.location.href;
+
+sideMenuLinks.forEach(link => {
+    // Periksa apakah menu yang di-klik sesuai dengan URL saat ini
+    if (link.href === currentUrl) {
+        link.classList.add('active');
+    }
+
+    // Tambahkan event listener untuk menghapus localStorage ketika menu utama diklik
+    link.addEventListener('click', function() {
+        // Hapus localStorage yang menyimpan status dropdown
+        localStorage.removeItem('activeDropdowns');
+    });
+});
 
 // SIDEBAR COLLAPSE
 const toggleSidebar = document.querySelector('nav .toggle-sidebar');
 const allSideDivider = document.querySelectorAll('#sidebar .divider');
 
-if(sidebar.classList.contains('hide')) {
-	allSideDivider.forEach(item=> {
-		item.textContent = '-'
-	})
-	allDropdown.forEach(item=> {
-		const a = item.parentElement.querySelector('a:first-child');
-		a.classList.remove('active');
-		item.classList.remove('show');
-	})
-} else {
-	allSideDivider.forEach(item=> {
-		item.textContent = item.dataset.text;
-	})
-}
-
 toggleSidebar.addEventListener('click', function () {
-	sidebar.classList.toggle('hide');
+    sidebar.classList.toggle('hide');
 
-	if(sidebar.classList.contains('hide')) {
-		allSideDivider.forEach(item=> {
-			item.textContent = '-'
-		})
+    if (sidebar.classList.contains('hide')) {
+        allSideDivider.forEach(item => {
+            item.textContent = '-';
+        });
 
-		allDropdown.forEach(item=> {
-			const a = item.parentElement.querySelector('a:first-child');
-			a.classList.remove('active');
-			item.classList.remove('show');
-		})
-	} else {
-		allSideDivider.forEach(item=> {
-			item.textContent = item.dataset.text;
-		})
-	}
-})
+        // Sembunyikan semua dropdown tetapi tetap menjaga status active pada parent
+        allDropdown.forEach(item => {
+            const a = item.parentElement.querySelector('a:first-child');
+            item.classList.remove('show'); // Sembunyikan dropdown
 
+            // Pastikan item parent tetap aktif jika ada
+            if (!a.classList.contains('active')) {
+                a.classList.remove('active'); // Hanya hapus jika tidak aktif
+            }
+        });
+    } else {
+        allSideDivider.forEach(item => {
+            item.textContent = item.dataset.text;
+        });
+        loadDropdownState(); // Kembalikan dropdown yang aktif
+    }
+});
 
-
-
+// Mengatur event listener untuk mouseleave pada sidebar
 sidebar.addEventListener('mouseleave', function () {
-	if(this.classList.contains('hide')) {
-		allDropdown.forEach(item=> {
-			const a = item.parentElement.querySelector('a:first-child');
-			a.classList.remove('active');
-			item.classList.remove('show');
-		})
-		allSideDivider.forEach(item=> {
-			item.textContent = '-'
-		})
-	}
-})
+    if (this.classList.contains('hide')) {
+        allDropdown.forEach(item => {
+            const a = item.parentElement.querySelector('a:first-child');
+            a.classList.remove('active');
+            item.classList.remove('show');
+        });
+        allSideDivider.forEach(item => {
+            item.textContent = '-';
+        });
+    }
+});
 
-
-
+// Mengatur event listener untuk mouseenter pada sidebar
 sidebar.addEventListener('mouseenter', function () {
-	if(this.classList.contains('hide')) {
-		allDropdown.forEach(item=> {
-			const a = item.parentElement.querySelector('a:first-child');
-			a.classList.remove('active');
-			item.classList.remove('show');
-		})
-		allSideDivider.forEach(item=> {
-			item.textContent = item.dataset.text;
-		})
-	}
-})
+    if (this.classList.contains('hide')) {
+        allSideDivider.forEach(item => {
+            item.textContent = item.dataset.text;
+        });
+        loadDropdownState(); // Kembalikan dropdown yang aktif
+    }
+});
+
+
+
 
 
 
