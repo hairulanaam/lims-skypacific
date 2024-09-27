@@ -145,10 +145,7 @@
                         <div class="mb-2">
                           <label class="block text-sm font-medium mb-2">Tanggal Maintenance</label>
                           <div class="relative">
-                            <input type="text" class="peer py-3 px-4 ps-9 block w-full bg-gray-100 border-transparent rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="2024-05-10">
-                            <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none ps-2 peer-disabled:opacity-50 peer-disabled:pointer-events-none">
-                              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: #808080;transform: ;msFilter:;"><path d="M5 22h14c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2h-2V2h-2v2H9V2H7v2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2zM5 7h14v2H5V7z"></path></svg>
-                            </div>
+                            <input type="date" id="checkin" name="checkin" class="peer py-3 px-2 block w-full bg-gray-100 border-transparent rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="hari/bln/tahun">
                           </div>
                         </div>
             

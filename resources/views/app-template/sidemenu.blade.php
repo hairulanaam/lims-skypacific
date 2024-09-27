@@ -7,6 +7,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 	<link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+	<link href="https://unpkg.com/preline@latest/dist/preline.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.css">
 	<script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="{{ asset('css/sidemenu.css') }}">
 	@vite('resources/css/app.css')
@@ -25,17 +27,17 @@
 			<li><a href="#" class=""><i class='bx bxs-dashboard bx-rotate-180 icon'></i>Dashboard</a></li>
 			{{-- <li class="divider" data-text="menu">Menu</li> --}}
 			<li>
-				<a href="#"><i class='bx bxs-inbox icon' ></i>Inventory<i class='bx bx-chevron-right icon-right' ></i></a>
+				<a href="#"><i class='ph ph-tray icon' ></i>Inventory<i class='bx bx-chevron-right icon-right' ></i></a>
 				<ul class="side-dropdown">
 					<li><a href="{{ route('page.instrument') }}">Instrument</a></li>
 					<li><a href="{{ route('page.alat-lapangan') }}">Alat Lapangan</a></li>
 					<li><a href="{{ route('page.alat-umum') }}">Alat Umum</a></li>
 				</ul>
 			</li>
-			<li><a href="{{ route('page.kalibrasi') }}"><i class='bx bxs-chart icon' ></i>Kalibrasi</a></li>
-			<li><a href="{{ route('page.maintenance') }}"><i class='bx bxs-widget icon' ></i>Maintenance</a></li>
+			<li><a href="{{ route('page.kalibrasi') }}"><i class='ph ph-file-text icon' ></i>Kalibrasi</a></li>
+			<li><a href="{{ route('page.maintenance') }}"><i class='ph ph-gear icon' ></i>Maintenance</a></li>
 			<li>
-				<a href="#"><i class='bx bxs-notepad icon' ></i>Report<i class='bx bx-chevron-right icon-right' ></i></a>
+				<a href="#"><i class='ph ph-clipboard-text icon' ></i>Report<i class='bx bx-chevron-right icon-right' ></i></a>
 				<ul class="side-dropdown">
 					<li><a href="#">Report Inventory</a></li>
 					<li><a href="#">Report Kalibrasi</a></li>
@@ -44,7 +46,7 @@
 				</ul>
 			</li>
 			<li>
-				<a href="#"><i class='bx bxs-notepad icon' ></i>Master Data<i class='bx bx-chevron-right icon-right' ></i></a>
+				<a href="#"><i class='ph ph-folder-simple icon' ></i>Master Data<i class='bx bx-chevron-right icon-right' ></i></a>
 				<ul class="side-dropdown">
 					<li><a href="{{ route('page.lab') }}">Lab</a></li>
 					<li><a href="{{ route('page.supplier') }}">Supplier</a></li>
@@ -247,7 +249,9 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script type="text/javascript" src="https://unpkg.com/external-svg-loader@1.0.0/svg-loader.min.js" async></script>
-	{{-- <script src="./node_modules/lodash/lodash.min.js"></script>
-	<script src="./node_modules/dropzone/dist/dropzone-min.js"></script> --}}
+	<script src="./node_modules/lodash/lodash.min.js"></script>
+	<script src="./node_modules/dropzone/dist/dropzone-min.js"></script>
+	<script src="https://unpkg.com/preline@latest/dist/preline.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.js"></script>
 </body>
 </html>

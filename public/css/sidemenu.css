@@ -102,7 +102,7 @@ li {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	font-size: 20px;
+	font-size: 21px;
 	margin-left: 8px;
 }
 
@@ -168,11 +168,9 @@ li {
     content: '';
     position: absolute;
     top: 0;
-    left: 0; 
-    width: 4.5px;
+    right: 0; 
+    width: 3px;
     height: 100%;
-    border-top-right-radius: 50px; 
-    border-bottom-right-radius: 50px; 
     background-color: transparent;
     transition: background-color 0.3s ease; 
 }
