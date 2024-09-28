@@ -75,18 +75,37 @@
       </div>
     </div>
 
-    <div class="w-full sm:w-auto">
-      <div class="relative max-w-xs">
-        <label class="sr-only">Search</label>
-        <input type="text" name="search" id="search" class="py-3 px-20 ps-9 block w-full border-gray-200 shadow-sm rounded-lg text-sm focus:z-10 focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="Search for items">
-        <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none ps-3">
-          <svg class="size-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
+    <div class="flex flex-col sm:flex-row w-full sm:justify-end sm:gap-2">
+      <div class="w-full sm:w-auto py-2 sm:py-0">
+        <div class="relative max-w-xs">
+            <div class="relative">
+              <input type="text" name="datefilter" value="" class="form-control py-3 px-8 ps-8 block w-full border-gray-200 shadow-sm rounded-lg text-sm focus:z-10 focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="Range Tanggal" />
+
+                <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none ps-3">
+                    <svg class="size-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                </div>
+            </div>
         </div>
       </div>
-    </div>
+  
+      <div class="w-full sm:w-auto">
+        <div class="relative max-w-xs">
+          <label class="sr-only">Search</label>
+          <input type="text" name="search" id="search" class="py-3 px-10 ps-8 block w-full border-gray-200 shadow-sm rounded-lg text-sm focus:z-10 focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" placeholder="Search for items">
+          <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none ps-3">
+              <svg class="size-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+              </svg>
+          </div>
+        </div>
+      </div>
+    </div>   
   </div>
 
   <div class="-m-1.5 overflow-x-auto">
@@ -294,4 +313,25 @@
   });
   
 </script>
+@endsection
+
+@section('daterangepicker')
+    <script type="text/javascript">
+        $(function() {
+          $('input[name="datefilter"]').daterangepicker({
+              autoUpdateInput: false,
+              locale: {
+                  cancelLabel: 'Clear'
+              }
+          });
+
+          $('input[name="datefilter"]').on('apply.daterangepicker', function(ev, picker) {
+              $(this).val(picker.startDate.format('MM/DD/YYYY') + ' - ' + picker.endDate.format('MM/DD/YYYY'));
+          });
+
+          $('input[name="datefilter"]').on('cancel.daterangepicker', function(ev, picker) {
+              $(this).val('');
+          });
+        });
+    </script>
 @endsection
