@@ -30,7 +30,7 @@
       <!-- Login Container with Gradient -->
       <div class="max-w-md w-full bg-gradient-to-b from-gray-200 to-blue-200 shadow-lg rounded-lg p-7 space-y-6">
         <!-- Branding Container -->
-        <div class="flex items-center space-x-4 justify-center">
+        <div class="flex items-center space-x-3 justify-center my-0">
           <!-- Logo Image -->
           <img src="{{ asset('images/logo-sky.png') }}" alt="Logo" class="h-16 w-auto" />
           <!-- Branding Text -->
@@ -38,13 +38,15 @@
         </div>
 
         <!-- Sign In Title -->
-        <h1 class="text-center text-3xl font-inter font-bold text-gray-700">Sign in</h1>
-
+        
+         <h1 class="text-center text-2xl font-sans font-bold text-gray-700 ">Sign In</h1>
+         
+      
         <!-- Sign In Form -->
         <form class="space-y-4">
           <!-- Email Field -->
           <div class="flex flex-col">
-            <label for="email" class="text-sm font-bold text-gray-600 mb-1">Email Address</label>
+            <label for="email" class="text-sm font-bold text-gray-600 mb-1">Username</label>
             <input
               type="text"
               name="email"
@@ -81,9 +83,14 @@
 
           <!-- Sign In Button -->
           <div>
-            <button type="submit" class="w-full bg-blue-600 text-white rounded-md py-2 hover:bg-blue-700 transition duration-150 ease-in-out">
-              Sign in
-            </button>
+    <button type="submit" class="w-full bg-blue-600 text-white rounded-md py-2 hover:bg-blue-700 transition duration-150 ease-in-out">
+      Sign in
+    </button>
+    <div class="mt-5">
+        <h1 class="text-center text-xs font-inter text-gray-500">created by HSSE & General Affair</h1>
+    </div>
+</div>
+
           </div>
         </form>
       </div>
