@@ -16,7 +16,9 @@
     },
     "dependencies": {
         "@preline/file-upload": "^2.5.0",
+        "apexcharts": "^3.54.0",
         "boxicons": "^2.1.4",
-        "preline": "^2.4.1"
+        "chart.js": "^4.4.4",
+        "preline": "^2.5.0"
     }
 }

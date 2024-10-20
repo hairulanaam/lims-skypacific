@@ -18,12 +18,12 @@
 	
 	<!-- SIDEBAR -->
 	<section id="sidebar">
-		<a href="#" class="brand">
+		<a href="{{ route('page.dashboard') }}" class="brand">
 			<img src="{{ asset('images/logo-sky.png') }}" alt="" class="image-brand">
 			<img src="{{ asset('images/text-sky.png') }}" alt="" class="text-brand">
 		</a>
 		<ul class="side-menu">
-			<li><a href="#" class=""><i class='bx bxs-dashboard bx-rotate-180 icon'></i>Dashboard</a></li>
+			<li><a href="{{ route('page.dashboard') }}" class=""><i class='bx bxs-dashboard bx-rotate-180 icon'></i>Dashboard</a></li>
 			{{-- <li class="divider" data-text="menu">Menu</li> --}}
 			<li>
 				<a href="#"><i class='ph ph-tray icon' ></i>Inventory<i class='bx bx-chevron-right icon-right' ></i></a>
@@ -111,6 +111,9 @@
             <div class="main-content">
                 @yield('content')
             </div>
+
+			@stack('scripts')
+
             
 			
 			{{-- <h1 class="title">Dashboard</h1>

@@ -10,11 +10,10 @@ class DashboardController extends Controller
     // {
     //     return view('menu.report');
     // }
-    // public function dashboard()
-    // {
-    //     return view('dashboard');
-    // }
-
+    public function dashboard()
+    {
+        return view('dashboard');
+    }
     public function instrument()
     {
         return view('inventory.instrument');
@@ -50,5 +49,9 @@ class DashboardController extends Controller
     public function lokasi()
     {
         return view('masterdata.lokasi');
+    }
+    public function tes()
+    {
+        return view('tes');
     }
 }

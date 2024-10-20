@@ -4,9 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
-// Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('page.dashboard');
-// Route::get('/report', [DashboardController::class, 'report'])->name('page.report');
-
+Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('page.dashboard');
 Route::get('/instrument', [DashboardController::class, 'instrument'])->name('page.instrument');
 Route::get('/alat-lapangan', [DashboardController::class, 'alat_lapangan'])->name('page.alat-lapangan');
 Route::get('/alat-umum', [DashboardController::class, 'alat_umum'])->name('page.alat-umum');
@@ -18,6 +16,7 @@ Route::get('/lab', [DashboardController::class, 'lab'])->name('page.lab');
 Route::get('/supplier', [DashboardController::class, 'supplier'])->name('page.supplier');
 Route::get('/user', [DashboardController::class, 'user'])->name('page.user');
 Route::get('/lokasi', [DashboardController::class, 'lokasi'])->name('page.lokasi');
+Route::get('/tes', [DashboardController::class, 'tes'])->name('page.tes');
 
 
 
