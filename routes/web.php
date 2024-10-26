@@ -4,7 +4,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
-
 Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('page.dashboard');
 Route::get('/login', [DashboardController::class, 'login'])->name('page.login');
 
@@ -21,6 +20,10 @@ Route::get('/supplier', [DashboardController::class, 'supplier'])->name('page.su
 Route::get('/user', [DashboardController::class, 'user'])->name('page.user');
 Route::get('/lokasi', [DashboardController::class, 'lokasi'])->name('page.lokasi');
 
-Route::get('/reportpeminjaman', [DashboardController::class, 'reportpeminjaman'])->name('page.reportpeminjaman');
-Route::get('/reportkalibrasi', [DashboardController::class, 'reportkalibrasi'])->name('page.reportkalibrasi');
-Route::get('/reportmaintenance', [DashboardController::class, 'reportmaintenance'])->name('page.reportmaintenance');
+Route::get('/report-peminjaman', [DashboardController::class, 'report_peminjaman'])->name('page.report-peminjaman');
+Route::get('/report-kalibrasi', [DashboardController::class, 'report_kalibrasi'])->name('page.report-kalibrasi');
+Route::get('/report-maintenance', [DashboardController::class, 'report_maintenance'])->name('page.report-maintenance');
+Route::get('/report-instrument', [DashboardController::class, 'report_instrument'])->name('page.report-instrument');
+Route::get('/report-alat-lapangan', [DashboardController::class, 'report_alat_lapangan'])->name('page.report-alat-lapangan');
+Route::get('/report-alat-umum', [DashboardController::class, 'report_alat_umum'])->name('page.report-alat-umum');
+Route::get('/report-coba', [DashboardController::class, 'report_coba'])->name('page.report-coba');
