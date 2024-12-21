@@ -501,6 +501,14 @@ main .content-data .head h3 {
 	font-size: 20px;
 	font-weight: 600;
 }
+.side-sub-dropdown {
+    display: none; /* Sembunyikan dropdown secara default */
+}
+
+.side-sub-dropdown.show {
+    display: block; /* Tampilkan dropdown jika memiliki kelas show */
+}
+
 main .content-data .head .menu {
 	position: relative;
 	display: flex;
@@ -649,10 +657,6 @@ main .btn-send:hover {
 }
 /* MAIN */
 /* CONTENT */
-
-
-
-
 
 
 @media screen and (max-width: 768px) {

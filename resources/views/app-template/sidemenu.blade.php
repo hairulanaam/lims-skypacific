@@ -1,24 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 	<link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
 	<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
 	<script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link rel="stylesheet" href="{{ asset('css/sidemenu.css') }}">
+	<link rel="stylesheet" href="{{ asset('css/sidemenu.css') }}">
 	@vite('resources/css/app.css')
-    @vite('resources/js/app.js')
-    <title>@yield('title')</title>
+	@vite('resources/js/app.js')
+	<title>@yield('title')</title>
 </head>
+
 <body>
-	
+
 	<!-- SIDEBAR -->
 	<section id="sidebar">
-		<a href="{{ route('page.dashboard') }}" class="brand">
+	<a href="{{ route('page.dashboard') }}" class="brand">
 			<img src="{{ asset('images/logo-sky.png') }}" alt="" class="image-brand">
 			<img src="{{ asset('images/text-sky.png') }}" alt="" class="text-brand">
 		</a>
@@ -33,19 +35,27 @@
 					<li><a href="{{ route('page.alat-umum') }}">Alat Umum</a></li>
 				</ul>
 			</li>
-			<li><a href="{{ route('page.kalibrasi') }}"><i class='ph ph-file-text icon' ></i>Kalibrasi</a></li>
-			<li><a href="{{ route('page.maintenance') }}"><i class='ph ph-gear icon' ></i>Maintenance</a></li>
+			<li><a href="{{ route('page.peminjaman') }}"><i class='ph ph-file-text icon'></i>Peminjaman</a></li>
+			<li><a href="{{ route('page.kalibrasi') }}"><i class='ph ph-file-text icon'></i>Kalibrasi</a></li>
+			<li><a href="{{ route('page.maintenance') }}"><i class='ph ph-gear icon'></i>Maintenance</a></li>
 			<li>
-				<a href="#"><i class='ph ph-clipboard-text icon' ></i>Report<i class='bx bx-chevron-right icon-right' ></i></a>
+				<a href="#"><i class='ph ph-clipboard-text icon'></i>Report<i class='bx bx-chevron-right icon-right'></i></a>
 				<ul class="side-dropdown">
-					<li><a href="#">Report Inventory</a></li>
-					<li><a href="#">Report Kalibrasi</a></li>
-					<li><a href="#">Report Maintenance</a></li>
-					<li><a href="#">Report Peminjaman</a></li>
+					<li><a href="{{ route('page.report-peminjaman') }}">Peminjaman</a></li>
+					<li><a href="{{ route('page.report-kalibrasi') }}">Kalibrasi</a></li>
+					<li><a href="{{ route('page.report-maintenance') }}">Maintenance</a></li>
+					<li>
+						<a href="#" class="has-submenu">Inventory<i class='bx bx-chevron-right icon-right'></i></a>
+						<ul class="side-sub-dropdown">
+							<li><a href="{{ route('page.report-instrument') }}">Instrument</a></li>
+							<li><a href="{{ route('page.report-alat-lapangan') }}">Alat Lapangan</a></li>
+							<li><a href="{{ route('page.report-alat-umum') }}">Alat Umum</a></li>
+						</ul>
+					</li>
 				</ul>
 			</li>
 			<li>
-				<a href="#"><i class='ph ph-folder-simple icon' ></i>Master Data<i class='bx bx-chevron-right icon-right' ></i></a>
+				<a href="#"><i class='ph ph-folder-simple icon'></i>Master Data<i class='bx bx-chevron-right icon-right'></i></a>
 				<ul class="side-dropdown">
 					<li><a href="{{ route('page.lab') }}">Lab</a></li>
 					<li><a href="{{ route('page.supplier') }}">Supplier</a></li>
@@ -67,22 +77,22 @@
 	<section id="content">
 		<!-- NAVBAR -->
 		<nav>
-			<i class='toggle-sidebar ' >
+			<i class='toggle-sidebar '>
 				<img src="{{ asset('images/menu.png') }}" alt="" class="w-8 h-auto m-1">
 			</i>
 			<form action="#" class="">
 				<div class="form-group">
 					<input type="text" placeholder="Search...">
-					<i class='bx bx-search icon' ></i>
+					<i class='bx bx-search icon'></i>
 				</div>
 			</form>
 			<span class="divider"></span>
 			<div class="profile">
 				<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixid=MnwxMjA3fDB8MHxzZWFyY2h8NHx8cGVvcGxlfGVufDB8fDB8fA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="">
 				<ul class="profile-link">
-					<li><a href="#"><i class='bx bxs-user-circle icon' ></i> Profile</a></li>
-					<li><a href="#"><i class='bx bxs-cog' ></i> Settings</a></li>
-					<li><a href="#"><i class='bx bxs-log-out-circle' ></i> Logout</a></li>
+					<li><a href="#"><i class='bx bxs-user-circle icon'></i> Profile</a></li>
+					<li><a href="#"><i class='bx bxs-cog'></i> Settings</a></li>
+					<li><a href="#"><i class='bx bxs-log-out-circle'></i> Logout</a></li>
 				</ul>
 			</div>
 		</nav>
@@ -90,32 +100,29 @@
 
 		<!-- MAIN -->
 		<main>
-            {{-- <h1 class="font-bold text-2xl mb-1">@yield('page-title', '')</h1> --}}
-            
-            <ol class="flex items-center whitespace-nowrap mb-5">
-                <li class="inline-flex items-center">
-                  <a class="flex items-center text-md text-gray-800 font-semibold hover:text-green-700 focus:outline-none focus:text-green-700" href="#">
-                    @yield('breadcrumb-menu', '')
-                  </a>
-                  <svg class="shrink-0 size-5 text-gray-400" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M6 13L10 3" stroke="currentColor" stroke-linecap="round"></path>
-                  </svg>
-                </li>
-                <li class="inline-flex items-center">
-                  <a class="flex items-center text-sm text-gray-500 hover:text-green-700 focus:outline-none focus:text-green-700" href="#">
-                    @yield('breadcrumb-submenu', '')
-                  </a>
-                </li>
-            </ol>
+			{{-- <h1 class="font-bold text-2xl mb-1">@yield('page-title', '')</h1> --}}
 
-            <div class="main-content">
-                @yield('content')
-            </div>
+			<ol class="flex items-center whitespace-nowrap mb-5">
+				<li class="inline-flex items-center">
+					<a class="flex items-center text-md text-gray-800 font-semibold hover:text-green-700 focus:outline-none focus:text-green-700" href="#">
+						@yield('breadcrumb-menu', '')
+					</a>
+					<svg class="shrink-0 size-5 text-gray-400" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+						<path d="M6 13L10 3" stroke="currentColor" stroke-linecap="round"></path>
+					</svg>
+				</li>
+				<li class="inline-flex items-center">
+					<a class="flex items-center text-sm text-gray-500 hover:text-green-700 focus:outline-none focus:text-green-700" href="#">
+						@yield('breadcrumb-submenu', '')
+					</a>
+				</li>
+			</ol>
 
-			@stack('scripts')
+			<div class="main-content">
+				@yield('content')
+			</div>
 
-            
-			
+
 			{{-- <h1 class="title">Dashboard</h1>
 			<ul class="breadcrumbs">
 				<li><a href="#">Home</a></li>
@@ -249,15 +256,16 @@
 
 	<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 	<script src="{{ asset('js/sidemenu.js') }}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script type="text/javascript" src="https://unpkg.com/external-svg-loader@1.0.0/svg-loader.min.js" async></script>
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+	<script type="text/javascript" src="https://unpkg.com/external-svg-loader@1.0.0/svg-loader.min.js" async></script>
 	{{-- <script src="./node_modules/lodash/lodash.min.js"></script>
 	<script src="./node_modules/dropzone/dist/dropzone-min.js"></script> --}}
 	<script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
 	<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
 	<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
-	
+
 	@yield('daterangepicker')
 </body>
+
 </html>
