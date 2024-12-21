@@ -253,11 +253,6 @@
                           <img src="{{ asset('images/mikroskop.jpg') }}" class="bg-cover bg-center rounded-xl" alt="...">
                         </div>
                         <div class="grid grid-cols-12 gap-2 mb-4">
-                          <div class="col-span-4">
-                              <label class="block text-sm font-medium mb-2">No Seri</label>
-                              <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="200345">
-                          </div>
-
                           <div class="col-span-6">
                             <label class="block text-sm font-medium mb-2">Nama</label>
                             <input type="text" class="py-3 px-2 block w-full bg-gray-100 border-none rounded-lg text-sm focus:border-green-500 focus:ring-green-500 disabled:opacity-50 disabled:pointer-events-none" value="Mikroskop Elektron">
@@ -349,6 +344,7 @@
                                     <thead class="bg-gray-50">
                                       <tr>
                                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">No Inventaris</th>
+                                        <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">No Seri</th>
                                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Thn Beli</th>
                                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Thn Kalibrasi</th>
                                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Thn Maintenance</th>
@@ -358,6 +354,7 @@
                                     <tbody class="divide-y divide-gray-200">
                                       <tr>
                                         <td class="px-6 py-2 whitespace-nowrap text-sm font-medium text-gray-800">INV-2024-01</td>
+                                        <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">20035</td>
                                         <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">2024-01-01</td>
                                         <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">2024-02-05</td>
                                         <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">2024-03-10</td>
@@ -368,6 +365,7 @@
 
                                       <tr>
                                         <td class="px-6 py-2 whitespace-nowrap text-sm font-medium text-gray-800">INV-2024-01</td>
+                                        <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">20035</td>
                                         <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">2024-01-01</td>
                                         <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">2024-02-05</td>
                                         <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">2024-03-10</td>
@@ -378,6 +376,7 @@
 
                                       <tr>
                                         <td class="px-6 py-2 whitespace-nowrap text-sm font-medium text-gray-800">INV-2024-01</td>
+                                        <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">20035</td>
                                         <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">2024-01-01</td>
                                         <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">2024-02-05</td>
                                         <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-800">2024-03-10</td>
